@@ -1,0 +1,1650 @@
+/* Jellyfin Cinema override layer (builds cleanly on top of src/base-nebula-4d897f2.css) */
+
+:root, html {
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  /* Apple Dark Mode OLED surfaces & semantic vibrancy labels (no neon purple/cyan glow) */
+  --nb-bg: #09090b !important;
+  --nb-surface: #131316 !important;
+  --nb-surface-2: #1c1c21 !important;
+  --nb-line: rgba(255, 255, 255, 0.09) !important;
+  --nb-text: #f5f5f7 !important;
+  --nb-muted: rgba(235, 235, 245, 0.68) !important;
+  --nb-accent: #f5f5f7 !important;
+  --nb-a1: #f5f5f7 !important;
+  --nb-a1-rgb: 245, 245, 247 !important;
+  --nb-a2: #d1d1d6 !important;
+  --nb-a2-rgb: 209, 209, 214 !important;
+  --nb-grad: linear-gradient(180deg, #ffffff 0%, #e5e5ea 100%) !important;
+  --nb-glow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 16px 36px rgba(0, 0, 0, 0.65) !important;
+  --nb-on-accent: #09090b !important;
+  --nb-radius: 14px !important;
+  --nb-glass: rgba(28, 28, 33, 0.72) !important;
+
+  /* Emil Kowalski strong ease-out enter + fast exit curves */
+  --nb-ease: cubic-bezier(0.23, 1, 0.32, 1) !important;
+  --ease-exit: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Media Bar proportions: 85vh cinema billboard with Continue Watching widescreen row peeking below */
+  --slideshow-height: 85vh !important;
+  --slideshow-content-top: 68vh !important;
+  --slideshow-dots-reserve: max(2.2vh, 1.4rem) !important;
+  --slideshow-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif !important;
+
+  /* Overridable UI labels (see locales/da.css for an example override) */
+  --cinema-label-tags: "Tags";
+  --cinema-label-links: "Links";
+  --cinema-label-discover: "Discover";
+  --cinema-label-requests: "Requests";
+  --cinema-label-empty-favorites: "No favorites yet\A Click the heart icon on any movie or series to save it here";
+}
+
+html {
+  overflow-x: clip;
+  background-color: var(--nb-bg) !important;
+}
+
+body {
+  overflow-x: clip;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.backgroundContainer:not(.withBackdrop) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+body:has(#indexPage:not(.hide) .tabContent[data-index="0"].is-active) .backgroundContainer {
+  background: #09090b !important;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+button, a, select, input, summary, [role="button"], .card, .emby-button {
+  touch-action: manipulation;
+}
+
+.dialog,
+.formDialog,
+.actionSheet,
+.MuiModal-root,
+.MuiDrawer-paper,
+.je-more-info-modal .modal-container,
+.jellyseerr-season-content,
+.ss-settings-body {
+  overscroll-behavior: contain;
+}
+
+/* Remove Nebula's purple/cyan ambient background wash for pure OLED cinema contrast */
+body::before {
+  background: radial-gradient(1100px 520px at 50% -12%, rgba(255, 255, 255, 0.04), transparent 65%) !important;
+}
+
+/* 1. Typography: unify Jellyfin, Media Bar & overlays onto Apple SF Pro */
+body, button, input, select, textarea, .emby-button,
+.MuiTypography-root, .MuiButton-root, .MuiMenuItem-root,
+#slides-container, #slides-container .misc-info, #slides-container .runTime,
+#slides-container .date, #slides-container .genre, #slides-container .plot,
+#slides-container .play-button, #slides-container .spec-line,
+#slides-container .spec-item, #slides-container .spec-cert,
+#slides-container .plate-eyebrow, #slides-container .spec-label,
+#slides-container .spec-value, .ss-settings,
+.trackSelections select::picker(select),
+.videoOsdBottom .osdTextContainer, .osdTitle, .osdMediaInfo {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, .sectionTitle, .itemName, .osdTitle {
+  letter-spacing: -0.022em !important;
+  text-wrap: balance;
+}
+
+.misc-info, .runTime, .date, .mediaInfoItem,
+.osdPositionText, .osdDurationText, .endsAt, .endsAtText,
+.sliderBubbleText, .guideChannelNumber,
+#slides-container .spec-line, #slides-container .spec-item {
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Remove left accent bar before section headings */
+.sectionTitle.sectionTitle-cards::before,
+.homeSectionsContainer .sectionTitle::before,
+.verticalSection > .sectionTitleContainer .sectionTitle::before,
+.detailSectionHeader h2::before {
+  content: none !important;
+  display: none !important;
+}
+
+.emby-scroller {
+  padding-top: 10px !important;
+  padding-bottom: 16px !important;
+}
+
+.homeSectionsContainer .verticalSection,
+.detailVerticalSection {
+  margin-bottom: 1.85rem !important;
+}
+
+.sectionTitle, .sectionTitle-cards, h2.sectionTitle {
+  font-size: 1.32rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.022em !important;
+  margin-bottom: 0.35rem !important;
+  color: #f5f5f7 !important;
+}
+
+@media (min-width: 1000px) {
+  .emby-scroller .overflowBackdropCard,
+  .emby-scroller .backdropCard {
+    width: clamp(275px, 21.5vw, 355px) !important;
+  }
+  .emby-scroller .overflowPortraitCard:not(.personCard) {
+    width: clamp(168px, 13.2vw, 212px) !important;
+  }
+}
+
+/* Replace hardcoded Spanish pseudo-labels from Nebula via overridable tokens */
+.itemTags::before { content: var(--cinema-label-tags) !important; }
+.detailSection .itemExternalLinks::before { content: var(--cinema-label-links) !important; }
+.homePage .pageTabContent[data-index="1"].is-active:not(:has(.card))::before {
+  content: var(--cinema-label-empty-favorites) !important;
+}
+
+/* Kill Nebula's redundant Spanish "✓ Visto" thumbnail pill on Season episodes */
+.listItem-largeImage:has(.playstatebutton-icon-played) .listItemImage-large::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* 2. Top navigation and header scrim over Hero and Detail backdrops */
+.skinHeader, .MuiAppBar-root, .skinHeader.MuiPaper-root {
+  background: rgba(12, 12, 15, 0.76) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(24px) !important;
+  backdrop-filter: saturate(180%) blur(24px) !important;
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.10) !important;
+  transition: background 260ms ease, border-color 260ms ease;
+}
+
+body:has(#indexPage:not(.hide) .tabContent[data-index="0"].is-active) :is(.skinHeader, .MuiAppBar-root, .skinHeader.MuiPaper-root),
+body:has(.itemDetailPage:not(.hide)) :is(.skinHeader, .MuiAppBar-root, .skinHeader.MuiPaper-root) {
+  background: linear-gradient(180deg, rgba(9, 9, 11, 0.90) 0%, rgba(9, 9, 11, 0.78) 62%, rgba(9, 9, 11, 0.36) 86%, rgba(9, 9, 11, 0.0) 100%) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-bottom-color: transparent !important;
+}
+
+.pageTitleWithDefaultLogo,
+.skinHeader .pageTitleWithLogo,
+.MuiAppBar-root a[href="#/"] img,
+.MuiAppBar-root a[href="#/home"] img,
+.MuiAppBar-root a[href="#/"] svg:first-child {
+  filter: grayscale(1) brightness(1.9) contrast(1.1) !important;
+}
+
+.headerSyncButton,
+.MuiAppBar-root button[aria-label="SyncPlay"],
+.MuiAppBar-root button[title="SyncPlay"] {
+  display: none !important;
+}
+
+.MuiAppBar-root .MuiButton-textInherit,
+.MuiAppBar-root .MuiIconButton-colorInherit {
+  color: rgba(245, 245, 247, 0.86) !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.72);
+}
+
+.MuiAppBar-root .MuiButton-textPrimary,
+.emby-tab-button-active {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.24) !important;
+}
+.MuiAppBar-root .MuiButton-textPrimary .MuiButton-icon,
+.MuiAppBar-root .MuiButton-textPrimary svg {
+  color: #ffffff !important;
+}
+
+.headerUserButtonRound,
+.MuiAppBar-root .MuiAvatar-root {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.26) !important;
+}
+.headerUserButtonRound:not([style*="url"]),
+.MuiAppBar-root .MuiAvatar-root:not(:has(img)) {
+  background: rgba(255, 255, 255, 0.12) !important;
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  color: #f5f5f7 !important;
+}
+.headerUserButtonRound .material-icons {
+  color: #f5f5f7 !important;
+}
+
+.jellyfin-enhanced-toast,
+.toastContainer .toast,
+.toast {
+  background: rgba(22, 22, 27, 0.92) !important;
+  color: #f5f5f7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65) !important;
+  text-shadow: none !important;
+  -webkit-backdrop-filter: saturate(180%) blur(22px) !important;
+  backdrop-filter: saturate(180%) blur(22px) !important;
+}
+
+/* 3. Media Bar Hero: 85vh cinema billboard, smooth 900ms dissolve & zero-blur 35mm drift */
+#slides-container .backdrop.animate,
+#slides-container .logo.animate {
+  animation: none !important;
+}
+
+#slides-container .slide {
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+#slides-container .backdrop {
+  filter: saturate(1.05) contrast(1.02);
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: opacity !important;
+}
+
+#slides-container .backdrop-container,
+#slides-container .backdrop-overlay,
+#slides-container .gradient-overlay {
+  --slideshow-bottom-fade: linear-gradient(
+    to top,
+    rgba(9, 9, 11, 0) 0%,
+    rgba(9, 9, 11, 0.65) 9%,
+    #09090b 22%
+  );
+}
+
+#slides-container .backdrop-overlay {
+  background-color: transparent !important;
+}
+
+#slides-container .gradient-overlay,
+#slides-container.layout-marquee .gradient-overlay,
+#slides-container.layout-plate .gradient-overlay {
+  background:
+    linear-gradient(90deg, rgba(9, 9, 11, 0.90) 0%, rgba(9, 9, 11, 0.62) 34%, rgba(9, 9, 11, 0.14) 64%, transparent 86%),
+    linear-gradient(180deg, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 0.18) 15%, transparent 32%, transparent 66%, rgba(9, 9, 11, 0.82) 86%, #09090b 100%) !important;
+}
+
+#slides-container .slide-content {
+  max-height: calc(var(--slideshow-content-top) - 82px) !important;
+  gap: 0.72rem !important;
+}
+
+#slides-container .logo-container {
+  height: clamp(4.2rem, 14vh, 9rem) !important;
+  margin-bottom: 0.2rem !important;
+}
+
+#slides-container .logo {
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.65)) !important;
+}
+
+/* Remove harsh horizontal divider / animated progress rail above hero metadata */
+#slides-container hr,
+#slides-container .slide-content::before,
+#slides-container.layout-marquee .spec-rail {
+  display: none !important;
+  border: 0 !important;
+}
+
+#slides-container .info-container,
+#slides-container .misc-info,
+#slides-container.layout-marquee .spec-line {
+  border-top: 0 !important;
+  padding-top: 0 !important;
+  font-size: 0.86rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.015em !important;
+  text-transform: none !important;
+  color: rgba(245, 245, 247, 0.90) !important;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.72) !important;
+}
+
+#slides-container.layout-marquee .spec-line {
+  row-gap: 0.35rem !important;
+}
+
+#slides-container.layout-marquee .spec-item,
+#slides-container.layout-marquee .spec-cert {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  height: auto !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+}
+
+#slides-container.layout-marquee .spec-item + .spec-cert::before {
+  display: none !important;
+}
+
+#slides-container .age-rating,
+#slides-container.layout-marquee .spec-cert {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #f5f5f7 !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 6px !important;
+  padding: 2px 7px !important;
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+}
+
+#slides-container .plot,
+#slides-container.layout-marquee .plot,
+#slides-container.layout-plate .plot {
+  font-size: 0.95rem !important;
+  line-height: 1.5 !important;
+  font-weight: 400 !important;
+  color: rgba(240, 240, 247, 0.88) !important;
+  max-width: 54ch !important;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.78) !important;
+}
+
+/* Primary CTA = Luminous White Pill; Secondary = Apple Liquid Glass Circles */
+#slides-container .button-container {
+  gap: 12px !important;
+  margin-top: 0.35rem !important;
+}
+
+#slides-container .button-container .detailButton.play-button,
+#slides-container .button-container .play-button {
+  height: 46px !important;
+  padding: 0 24px !important;
+  border-radius: 999px !important;
+  background: #f5f5f7 !important;
+  color: #09090b !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48), inset 0 0.5px 0 rgba(255, 255, 255, 0.6) !important;
+  transition: scale 100ms var(--nb-ease), transform 160ms var(--nb-ease), background-color 150ms ease-out, box-shadow 150ms ease-out !important;
+}
+
+#slides-container .button-container .detailButton.detail-button,
+#slides-container .button-container .favorite-button {
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 50% !important;
+  background: rgba(20, 20, 24, 0.58) !important;
+  color: #f5f5f7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(18px) !important;
+  backdrop-filter: saturate(180%) blur(18px) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38) !important;
+  transition: scale 100ms var(--nb-ease), transform 160ms var(--nb-ease), background-color 150ms ease-out, border-color 150ms ease-out !important;
+}
+
+#slides-container .button-container .favorite-button.favorited {
+  color: #ff375f !important;
+  background: rgba(255, 55, 95, 0.20) !important;
+  border-color: rgba(255, 55, 95, 0.48) !important;
+}
+
+/* Pagination dots: fixed size, GPU-composited scale + opacity (zero width reflow) */
+#slides-container .dot,
+#slides-container.layout-marquee .dot,
+#slides-container.layout-plate .dot {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  margin: 0 4px !important;
+  background: rgba(255, 255, 255, 0.34) !important;
+  transform: scale(1) !important;
+  opacity: 0.72 !important;
+  transition: transform 180ms var(--nb-ease), opacity 180ms ease-out, background-color 180ms ease-out !important;
+}
+#slides-container .dot.active,
+#slides-container.layout-marquee .dot.active,
+#slides-container.layout-plate .dot.active {
+  width: 7px !important;
+  height: 7px !important;
+  background: #f5f5f7 !important;
+  transform: scale(1.25) !important;
+  opacity: 1 !important;
+}
+
+/* Discrete Media Bar chrome (desktop hover reveal; hidden on mobile so it never touches logos) */
+#slides-container .ss-settings-toggle,
+#slides-container .pause-button,
+#slides-container .volume-toggle {
+  top: 4.5rem !important;
+  opacity: 0 !important;
+  transition: opacity 180ms ease-out !important;
+}
+#slides-container .ss-settings-toggle i,
+#slides-container .pause-button i,
+#slides-container .volume-toggle i {
+  font-size: 1.15rem !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  #slides-container:hover .ss-settings-toggle,
+  #slides-container:hover .pause-button,
+  #slides-container:hover .volume-toggle,
+  #slides-container:focus-within .ss-settings-toggle,
+  #slides-container:focus-within .pause-button {
+    opacity: 0.62 !important;
+  }
+  #slides-container .ss-settings-toggle:hover,
+  #slides-container .pause-button:hover,
+  #slides-container .volume-toggle:hover {
+    opacity: 1 !important;
+  }
+}
+
+/* 4. Cinematic Motion, Choreography, Editorial Cards & Pointer-Only Lens Zoom */
+
+/* Kill decorative poster glare and detail-button scale(0.6) pop-in */
+.cardImageContainer::after,
+.card:hover .cardImageContainer::after {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+}
+
+.itemDetailPage:not(.hide) .detailPagePrimaryContent .detailSection > *,
+.itemDetailPage:not(.hide) .mainDetailButtons > .detailButton:not(.hide),
+.searchResults .verticalSection,
+#loginPage .manualLoginForm {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #slides-container .slide.active .backdrop {
+    animation: cinemaHeroDrift 11s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+  }
+  @keyframes cinemaHeroDrift {
+    from { transform: scale3d(1.038, 1.038, 1); }
+    to { transform: scale3d(1, 1, 1); }
+  }
+
+  #slides-container .slide.active .logo-container {
+    animation: cinemaRise 460ms var(--nb-ease) 0ms backwards !important;
+  }
+  #slides-container .slide.active :is(.spec-line, .info-container) {
+    animation: cinemaRise 460ms var(--nb-ease) 55ms backwards !important;
+  }
+  #slides-container .slide.active .plot-container {
+    animation: cinemaRise 460ms var(--nb-ease) 110ms backwards !important;
+  }
+  #slides-container .slide.active .button-container {
+    animation: cinemaRise 460ms var(--nb-ease) 165ms backwards !important;
+  }
+
+  /* Calm opacity-only root entrance so fixed children retain viewport positioning */
+  .homeSectionsContainer,
+  .itemDetailPage:not(.hide) .detailPageWrapperContainer {
+    animation: cinemaFadeIn 220ms var(--nb-ease) backwards !important;
+  }
+
+  .homeSectionsContainer > .verticalSection:nth-child(1) {
+    animation: cinemaRise 340ms var(--nb-ease) 0ms backwards !important;
+  }
+  .homeSectionsContainer > .verticalSection:nth-child(2) {
+    animation: cinemaRise 340ms var(--nb-ease) 40ms backwards !important;
+  }
+  .homeSectionsContainer > .verticalSection:nth-child(3) {
+    animation: cinemaRise 340ms var(--nb-ease) 80ms backwards !important;
+  }
+  .homeSectionsContainer > .verticalSection:nth-child(4) {
+    animation: cinemaRise 340ms var(--nb-ease) 120ms backwards !important;
+  }
+  .homeSectionsContainer > .verticalSection:nth-child(5) {
+    animation: cinemaRise 340ms var(--nb-ease) 160ms backwards !important;
+  }
+
+  .itemsContainer.vertical-wrap,
+  #je-native-tab-panel-requests.is-active {
+    animation: cinemaRise 300ms var(--nb-ease) backwards !important;
+  }
+  #je-native-tab-panel-recommendations.is-active .je-recommendations-section:nth-child(1) {
+    animation: cinemaRise 320ms var(--nb-ease) 0ms backwards !important;
+  }
+  #je-native-tab-panel-recommendations.is-active .je-recommendations-section:nth-child(2) {
+    animation: cinemaRise 320ms var(--nb-ease) 40ms backwards !important;
+  }
+  #je-native-tab-panel-recommendations.is-active .je-recommendations-section:nth-child(3) {
+    animation: cinemaRise 320ms var(--nb-ease) 80ms backwards !important;
+  }
+  #je-native-tab-panel-recommendations.is-active .je-recommendations-section:nth-child(4) {
+    animation: cinemaRise 320ms var(--nb-ease) 120ms backwards !important;
+  }
+
+  .itemDetailPage:not(.hide) .detailImageContainer {
+    animation: cinemaRise 380ms var(--nb-ease) 0ms backwards !important;
+  }
+  .itemDetailPage:not(.hide) .detailLogo {
+    animation: cinemaRise 380ms var(--nb-ease) 45ms backwards !important;
+  }
+  .itemDetailPage:not(.hide) .detailRibbon .infoWrapper {
+    animation: cinemaRise 380ms var(--nb-ease) 85ms backwards !important;
+  }
+  .itemDetailPage:not(.hide) .mainDetailButtons {
+    animation: cinemaRise 380ms var(--nb-ease) 105ms backwards !important;
+  }
+  .itemDetailPage:not(.hide) .detailPagePrimaryContent {
+    animation: cinemaRise 380ms var(--nb-ease) 140ms backwards !important;
+  }
+  .itemDetailPage:not(.hide) .detailVerticalSection {
+    animation: cinemaRise 380ms var(--nb-ease) 180ms backwards !important;
+  }
+}
+
+@keyframes cinemaFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cinemaRise {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Modals enter smoothly from 0.97 scale (never scale(0)); preserves animationend for Jellyfin */
+.dialog.opened {
+  animation: cinemaModalIn 180ms var(--nb-ease) !important;
+}
+@keyframes cinemaModalIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.je-more-info-modal .modal-container,
+.jellyseerr-season-content {
+  transition: opacity 180ms var(--nb-ease), scale 180ms var(--nb-ease) !important;
+}
+@starting-style {
+  .je-more-info-modal .modal-container,
+  .jellyseerr-season-content {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
+/* Tactile press via independent CSS `scale` (preserves centered `translate(-50%,-50%)` on overlays) */
+button,
+.emby-button,
+.detailButton,
+.skip-button,
+.jellyseerr-modal-button,
+.jellyseerr-request-button {
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, box-shadow 150ms ease-out, opacity 150ms ease-out, scale 100ms var(--nb-ease) !important;
+}
+
+button:active,
+.emby-button:active,
+.detailButton:active,
+.skip-button:active,
+.jellyseerr-modal-button:active,
+.jellyseerr-request-button:active,
+#slides-container .play-button:active,
+#slides-container .detail-button:active,
+#slides-container .favorite-button:active {
+  scale: 0.97 !important;
+  transition-duration: 90ms !important;
+}
+
+.paper-icon-button-light:not(.listItemImageButton):not(.arrow):active,
+.detailButton:active,
+.MuiIconButton-root:active,
+.emby-button:not(.listItemImageButton):active {
+  transform: none !important;
+}
+
+/* Cards: film-print rim light, unobstructed bottom overlay & pointer-only lens zoom */
+.cardScalable {
+  border-radius: var(--nb-radius) !important;
+  overflow: hidden !important;
+  contain: paint !important;
+  box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.72) !important;
+  transition: transform 180ms var(--ease-exit), box-shadow 180ms ease-out !important;
+}
+.cardScalable::after {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 0.5px rgba(255, 255, 255, 0.08) !important;
+  transition: box-shadow 220ms ease-out !important;
+}
+.cardImageContainer {
+  transform: scale3d(1, 1, 1) !important;
+  transition: transform 240ms var(--ease-exit), filter 220ms ease-out !important;
+}
+.cardOverlayContainer {
+  background: linear-gradient(180deg, rgba(9, 9, 11, 0) 0%, rgba(9, 9, 11, 0.04) 46%, rgba(9, 9, 11, 0.76) 84%, rgba(9, 9, 11, 0.92) 100%) !important;
+  transition: opacity 150ms ease-out !important;
+}
+.cardOverlayContainer > .cardOverlayFab-primary {
+  top: auto !important;
+  bottom: 10px !important;
+  left: 10px !important;
+  margin: 0 !important;
+  width: 38px !important;
+  height: 38px !important;
+  font-size: 1.05rem !important;
+  background: rgba(245, 245, 247, 0.95) !important;
+  color: #09090b !important;
+  border: 0 !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65) !important;
+  transition: scale 140ms var(--nb-ease), background-color 150ms ease-out, box-shadow 150ms ease-out !important;
+}
+.cardOverlayContainer > .cardOverlayFab-primary:hover {
+  transform: none !important;
+  scale: 1.08 !important;
+  background: #ffffff !important;
+  color: #09090b !important;
+}
+.cardOverlayButton-br {
+  bottom: 8px !important;
+  right: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+.cardOverlayButton-br .cardOverlayButtonIcon {
+  width: 30px !important;
+  height: 30px !important;
+  font-size: 1.05rem !important;
+  background: rgba(18, 18, 22, 0.80) !important;
+  color: #f5f5f7 !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+}
+.cardOverlayButton-br .cardOverlayButtonIcon:hover {
+  transform: none !important;
+  scale: 1.08 !important;
+  background: rgba(245, 245, 247, 0.95) !important;
+  color: #09090b !important;
+}
+.cardOverlayButton-br .playstatebutton-icon-played {
+  color: #32d74b !important;
+  border-color: rgba(50, 215, 75, 0.52) !important;
+}
+.jellyseerr-overview {
+  transition: opacity 150ms ease-out !important;
+}
+
+/* Lock Episode row overview & disable fidgety static box translateY jumps */
+.listItem-largeImage:hover .listItem-overview {
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+}
+.trackSelections .selectContainer,
+.vertical-list .listItem.listItem-largeImage,
+.je-more-info-rating-badge-item,
+.itemDetailPage .detailImageContainer .cardBox,
+.visualCardBox {
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out !important;
+}
+.trackSelections .selectContainer:hover,
+.vertical-list .listItem.listItem-largeImage:hover,
+.je-more-info-rating-badge-item:hover,
+.je-more-info-modal .trailer-item:hover,
+.itemDetailPage .detailImageContainer .card:hover .cardBox,
+.card:hover .visualCardBox,
+.detailButton:hover,
+.skip-button:hover,
+#skipIntro:hover {
+  transform: none !important;
+}
+.detailButton:not(.btnPlay):hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.30) !important;
+}
+.trackSelections .selectContainer:hover {
+  background: rgba(255, 255, 255, 0.065) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  box-shadow: none !important;
+}
+.vertical-list .listItem.listItem-largeImage:hover {
+  background: rgba(255, 255, 255, 0.065) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38) !important;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .card:hover .cardScalable,
+  .card:hover .cardImageContainer,
+  .card:hover .visualCardBox,
+  .card:hover .cardBox {
+    transform: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .cardScalable {
+    transform: translate3d(0, -5px, 0) scale(1.02) !important;
+    box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255, 255, 255, 0.22) !important;
+    transition: transform 260ms var(--nb-ease), box-shadow 260ms ease-out !important;
+  }
+  .card:hover .cardScalable::after {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.24) !important;
+  }
+  .card:hover .cardImageContainer {
+    transform: scale3d(1.045, 1.045, 1) !important;
+    filter: brightness(1.04) saturate(1.03) !important;
+    transition: transform 520ms var(--nb-ease), filter 260ms ease-out !important;
+  }
+  #slides-container .button-container .play-button:hover {
+    background: #ffffff !important;
+    scale: 1.02 !important;
+    opacity: 1 !important;
+  }
+  #slides-container .button-container .detail-button:hover,
+  #slides-container .button-container .favorite-button:hover {
+    background: rgba(255, 255, 255, 0.22) !important;
+    border-color: rgba(255, 255, 255, 0.38) !important;
+    scale: 1.04 !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Keyboard focus ring: plain white ring instead of violet neon */
+.card.show-focus:focus .cardScalable,
+:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 2px #f5f5f7, 0 14px 34px rgba(0, 0, 0, 0.72) !important;
+}
+
+/* Progress bars & card status indicators (WCAG AA contrast compliant) */
+.itemProgressBar {
+  height: 3.5px !important;
+  background: rgba(255, 255, 255, 0.22) !important;
+}
+.itemProgressBarForeground, .mdl-slider-background-lower {
+  background: #f5f5f7 !important;
+  box-shadow: none !important;
+}
+.mdl-slider::-webkit-slider-thumb {
+  background: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55) !important;
+}
+.playedIndicator,
+.cardIndicators .playedIndicator,
+.playedIndicator.indicator {
+  background: rgba(12, 12, 15, 0.84) !important;
+  color: #32d74b !important;
+  border: 0.5px solid rgba(50, 215, 75, 0.52) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+}
+.countIndicator,
+.cardIndicators .countIndicator,
+.countIndicator.indicator {
+  background: rgba(245, 245, 247, 0.94) !important;
+  color: #09090b !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* 5. Detail Page Full-Bleed 2880px Backdrops, Catalog Toolbar, Login Checkboxes & Dialogs */
+.backdropImage.displayingBackdropImage {
+  filter: saturate(1.06) contrast(1.03);
+}
+.backdropImageFadeIn {
+  animation: cinemaBackdropIn 680ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+@keyframes cinemaBackdropIn {
+  from { opacity: 0; transform: scale3d(1.022, 1.022, 1); }
+  to { opacity: 1; transform: none; }
+}
+
+.backgroundContainer.withBackdrop {
+  opacity: 1 !important;
+  background:
+    radial-gradient(85% 70% at 70% 22%, rgba(9, 9, 11, 0.06) 0%, rgba(9, 9, 11, 0.56) 66%, rgba(9, 9, 11, 0.94) 100%),
+    linear-gradient(180deg, rgba(9, 9, 11, 0.34) 0%, rgba(9, 9, 11, 0.14) 24%, rgba(9, 9, 11, 0.72) 50%, rgba(9, 9, 11, 0.95) 68%, #09090b 86%) !important;
+}
+
+.detailPageWrapperContainer,
+.detailPagePrimaryContainer,
+.detailPageSecondaryContainer,
+.layout-desktop .detailRibbon,
+.layout-mobile .detailRibbon {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.layout-mobile .itemDetailPage .itemBackdrop {
+  margin-top: 0 !important;
+  height: 38vh !important;
+}
+.layout-mobile .itemDetailPage .itemBackdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(9, 9, 11, 0.52) 0%, rgba(9, 9, 11, 0.08) 32%, rgba(9, 9, 11, 0.72) 78%, #09090b 100%);
+}
+
+html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .itemDetailPage .itemBackdrop {
+  background: linear-gradient(180deg, rgba(28, 28, 34, 0.42), transparent) !important;
+}
+html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .itemDetailPage .itemBackdrop::after {
+  content: none !important;
+}
+
+@media (min-width: 901px) {
+  .layout-desktop .itemDetailPage .itemBackdrop {
+    height: clamp(390px, 48vh, 540px) !important;
+  }
+  .layout-desktop .itemDetailPage .detailLogo {
+    left: 32.45vw !important;
+    width: min(34vw, 520px) !important;
+    height: 15vh !important;
+    top: calc(49px + clamp(390px, 48vh, 540px) - 7.2em - 15vh - 1.1em) !important;
+    filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.82)) !important;
+  }
+}
+
+.itemDetailPage .detailRibbon .itemName,
+.itemDetailPage .detailRibbon .parentName {
+  color: #f5f5f7 !important;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.88);
+}
+.itemDetailPage .detailRibbon .itemMiscInfo,
+.itemDetailPage .detailRibbon .mediaInfoItem,
+.itemDetailPage .detailRibbon .endsAt {
+  color: rgba(245, 245, 247, 0.90) !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+.itemDetailPage .tagline,
+.itemDetailPage .itemTagline {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: rgba(245, 245, 247, 0.96) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+}
+
+.viewSettings {
+  padding: 0.35rem 0 0.75rem !important;
+}
+.MuiChip-root {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.14) !important;
+  color: rgba(245, 245, 247, 0.88) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.detailButton.btnPlay,
+.button-submit,
+.emby-button.button-submit,
+#loginPage .button-submit,
+.MuiButton-containedPrimary,
+.fab, .fab.submit,
+.MuiAppBar-root .MuiButtonGroup-root .MuiButton-containedPrimary {
+  background: #f5f5f7 !important;
+  color: #09090b !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48), inset 0 0.5px 0 rgba(255, 255, 255, 0.6) !important;
+}
+
+.emby-checkbox:checked + span + .checkboxOutline {
+  background: #f5f5f7 !important;
+  border-color: #f5f5f7 !important;
+}
+.emby-checkbox:checked + span + .checkboxOutline .checkboxIcon-checked {
+  color: #09090b !important;
+}
+
+.trackSelections .selectContainer {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+.trackSelections .selectContainer::before {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #f5f5f7 !important;
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.20) !important;
+}
+
+.MuiPaper-root.MuiMenu-paper,
+.MuiPopover-paper,
+.actionSheet,
+.dialog,
+.formDialog {
+  background: rgba(24, 24, 29, 0.88) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
+  backdrop-filter: saturate(180%) blur(28px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+/* 6. Player OSD and Skip Intro pill */
+.videoOsdBottom .btnPause,
+.nowPlayingBar .playPauseButton {
+  background: #f5f5f7 !important;
+  color: #09090b !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+}
+
+.skip-button,
+button.skip-button,
+#skipIntro {
+  background: rgba(245, 245, 247, 0.94) !important;
+  color: #09090b !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+  letter-spacing: -0.01em !important;
+  border-radius: 999px !important;
+  padding: 10px 22px !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6) !important;
+}
+.skip-button-container {
+  bottom: 7.2rem !important;
+}
+
+/* 7. Mobile Portrait (<768px): Edge-to-edge Hero without glass box, icon overlap, or badge wrap */
+@media only screen and (max-width: 767px) and (orientation: portrait) {
+  :root,
+  :root.sspure-marquee,
+  :root.sspure-plate {
+    --slideshow-height: 64vh !important;
+    --slideshow-content-top: 54vh !important;
+  }
+  .cardOverlayContainer > .cardOverlayFab-primary {
+    width: 34px !important;
+    height: 34px !important;
+    bottom: 8px !important;
+    left: 8px !important;
+  }
+  .cardOverlayButton-br .cardOverlayButtonIcon {
+    width: 26px !important;
+    height: 26px !important;
+    font-size: 0.92rem !important;
+  }
+  #slides-container .ss-settings-toggle,
+  #slides-container .pause-button,
+  #slides-container .volume-toggle {
+    display: none !important;
+  }
+  #slides-container .gradient-overlay,
+  #slides-container.layout-marquee .gradient-overlay,
+  #slides-container.layout-plate .gradient-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(9, 9, 11, 0.54) 0%,
+      rgba(9, 9, 11, 0.14) 24%,
+      rgba(9, 9, 11, 0.74) 52%,
+      rgba(9, 9, 11, 0.96) 80%,
+      #09090b 100%
+    ) !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+  }
+  #slides-container .slide-content,
+  #slides-container.layout-marquee .slide-content,
+  #slides-container.layout-plate .slide-content {
+    left: 0 !important;
+    right: 0 !important;
+    width: auto !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 4vw !important;
+    bottom: calc(var(--slideshow-height) - var(--slideshow-content-top) + 4.5vh) !important;
+    max-height: calc(var(--slideshow-content-top) - 64px) !important;
+    gap: 0.48rem !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+  #slides-container .logo-container,
+  #slides-container.layout-marquee .logo-container,
+  #slides-container.layout-plate .logo-container {
+    height: clamp(2.8rem, 10vh, 5rem) !important;
+    margin-bottom: 0.1rem !important;
+    justify-content: flex-start !important;
+  }
+  #slides-container .logo,
+  #slides-container.layout-marquee .logo {
+    object-position: left bottom !important;
+  }
+  #slides-container .info-container,
+  #slides-container .misc-info,
+  #slides-container .genre,
+  #slides-container.layout-marquee .spec-line {
+    font-size: 0.74rem !important;
+    gap: 4px 6px !important;
+    row-gap: 4px !important;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+  }
+  #slides-container.layout-marquee .spec-item {
+    padding: 1px 0.55em !important;
+  }
+  #slides-container.layout-marquee .spec-cert {
+    margin-left: 0.35em !important;
+    font-size: 0.68rem !important;
+  }
+  #slides-container .plot,
+  #slides-container.layout-marquee .plot {
+    font-size: 0.84rem !important;
+    line-height: 1.4 !important;
+  }
+  #slides-container .button-container .detailButton.play-button,
+  #slides-container .button-container .play-button {
+    height: 42px !important;
+    font-size: 0.9rem !important;
+  }
+  #slides-container .button-container .detailButton.detail-button,
+  #slides-container .button-container .favorite-button {
+    width: 42px !important;
+    height: 42px !important;
+  }
+}
+
+/* 8. Seerr Visual Discovery, Search, Cards & Cinema Request Sheet (Apple TV+ Liquid Glass) */
+
+/* Top navigation Liquid Glass pills (Discover & Requests) */
+#je-native-tabs-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  column-gap: 8px !important;
+  margin-right: 6px !important;
+}
+
+#je-native-tabs-separator {
+  display: none !important;
+}
+
+#je-native-tab-link-recommendations {
+  margin-inline-end: 8px !important;
+}
+
+#je-native-tab-link-recommendations,
+#je-native-tab-link-requests {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 34px !important;
+  width: auto !important;
+  border-radius: 999px !important;
+  padding: 0 13px !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.18) !important;
+  color: #f5f5f7 !important;
+  -webkit-backdrop-filter: saturate(180%) blur(18px) !important;
+  backdrop-filter: saturate(180%) blur(18px) !important;
+}
+
+#je-native-tab-link-recommendations .material-icons,
+#je-native-tab-link-requests .material-icons {
+  font-size: 18px !important;
+  line-height: 1 !important;
+}
+
+@media (min-width: 900px) {
+  #je-native-tab-link-recommendations::after {
+    content: var(--cinema-label-discover);
+    font-size: 0.84rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  #je-native-tab-link-requests::after {
+    content: var(--cinema-label-requests);
+    font-size: 0.84rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 899px) {
+  #je-native-tab-link-recommendations,
+  #je-native-tab-link-requests {
+    padding: 0 !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+  #je-native-tab-link-recommendations {
+    margin-inline-end: 6px !important;
+  }
+  #je-native-tabs-group {
+    gap: 6px !important;
+    column-gap: 6px !important;
+    margin-right: 4px !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #je-native-tab-link-recommendations:hover,
+  #je-native-tab-link-requests:hover {
+    background: rgba(255, 255, 255, 0.17) !important;
+    border-color: rgba(255, 255, 255, 0.30) !important;
+  }
+}
+
+body:has(#je-native-tab-panel-recommendations.is-active) #je-native-tab-link-recommendations,
+body:has(#je-recommendations-category-page:not(.hide)) #je-native-tab-link-recommendations,
+body:has(#je-native-tab-panel-requests.is-active) #je-native-tab-link-requests {
+  background: #f5f5f7 !important;
+  color: #09090b !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Home tab isolation & spacing: show Media Bar only on main Home tab (index 0) */
+body:has(#indexPage .tabContent.pageTabContent:not([data-index="0"]).is-active) #slides-container,
+body:has(#je-recommendations-category-page:not(.hide)) #slides-container,
+body:has(#je-recommendations-page:not(.hide)) #slides-container {
+  display: none !important;
+}
+
+#je-native-tab-panel-recommendations,
+#je-native-tab-panel-requests {
+  padding-top: 0.75rem !important;
+}
+
+.backgroundContainer.withBackdrop:has(~ * #indexPage .tabContent.is-active .jellyfinenhanced.recommendations),
+.backgroundContainer.withBackdrop:has(~ * #indexPage .tabContent.is-active .jellyfinenhanced.requests) {
+  background: rgba(9, 9, 11, 0.96) !important;
+  opacity: 1 !important;
+}
+
+body:has(#indexPage .tabContent.is-active :is(.jellyfinenhanced.recommendations, .jellyfinenhanced.requests)) .backdropImage.je-backdrop {
+  opacity: 0.08 !important;
+  filter: blur(48px) saturate(0.35) !important;
+}
+
+/* Recommendations discovery hub */
+.je-recommendations-title .je-reco-logo {
+  display: none !important;
+}
+
+.je-recommendations-title.je-reco-header {
+  margin-top: 0.25rem !important;
+}
+
+.je-recommendations-title {
+  font-size: clamp(1.55rem, 2.4vw, 2.05rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  color: #f5f5f7 !important;
+}
+
+@media (max-width: 767px) {
+  .je-scroll-btn,
+  .je-scroll-btn.show,
+  .je-recommendations-section .emby-scrollbuttons,
+  #je-native-tab-panel-recommendations .emby-scrollbuttons,
+  .jellyseerr-section .emby-scrollbuttons {
+    display: none !important;
+  }
+}
+
+.je-recommendations-title.je-stuck::before,
+.je-recommendations-category-header.je-stuck::before {
+  background-color: rgba(9, 9, 11, 0.80) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(22px) !important;
+  backdrop-filter: saturate(180%) blur(22px) !important;
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.je-recommendations-category-header .jellyseerr-discovery-filter,
+.je-reco-tools .jellyseerr-discovery-filter,
+.je-reco-tools .jellyseerr-filters-btn.emby-tab-button,
+.je-recommendations-category-controls .jellyseerr-filters-btn.emby-tab-button {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.14) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(16px) !important;
+  backdrop-filter: saturate(180%) blur(16px) !important;
+  color: #f5f5f7 !important;
+}
+
+.je-recommendations-category-header .jellyseerr-filter-btn.emby-tab-button-active,
+.je-reco-tools .jellyseerr-filter-btn.emby-tab-button-active,
+.je-reco-tools .jellyseerr-filters-btn.emby-tab-button[data-on],
+.je-recommendations-category-controls .jellyseerr-filters-btn.emby-tab-button[data-on] {
+  background: #f5f5f7 !important;
+  color: #09090b !important;
+  font-weight: 600 !important;
+}
+
+.je-scroll-btn {
+  background: rgba(24, 24, 29, 0.82) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.22) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(18px) !important;
+  backdrop-filter: saturate(180%) blur(18px) !important;
+  color: #f5f5f7 !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .je-scroll-btn:hover {
+    background: #f5f5f7 !important;
+    color: #09090b !important;
+  }
+}
+
+.je-tile-image {
+  background: linear-gradient(180deg, rgba(245, 245, 247, 0.95) 0%, rgba(226, 226, 232, 0.90) 100%) !important;
+  border-radius: 14px !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38) !important;
+}
+
+.je-genre-tile-image {
+  border-radius: 14px !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.14) !important;
+  background: #141418 !important;
+}
+
+.je-genre-tile-title {
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* Search bar & Seerr poster cards */
+#searchPage .inputContainer #jellyseerr-search-icon,
+#jellyseerr-search-icon {
+  top: 56% !important;
+  right: 16px !important;
+  width: 22px !important;
+  height: 22px !important;
+  opacity: 0.62 !important;
+  filter: grayscale(1) brightness(1.95) !important;
+}
+
+#jellyseerr-search-icon.is-filter-active {
+  opacity: 1 !important;
+  filter: grayscale(1) brightness(2.4) drop-shadow(0 0 8px rgba(255, 255, 255, 0.45)) !important;
+  transform: translateY(-50%) scale(1.06) !important;
+}
+
+.jellyseerr-no-results-message {
+  font-size: 0.88rem !important;
+  color: rgba(235, 235, 245, 0.58) !important;
+  padding: 0.25rem 0 !important;
+  margin: 0.25rem 0 !important;
+}
+
+.jellyseerr-icon-on-card {
+  display: none !important;
+}
+
+.jellyseerr-meta {
+  gap: 0.55em !important;
+  font-size: 0.82rem !important;
+  color: rgba(235, 235, 245, 0.72) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.jellyseerr-media-badge,
+.jellyseerr-media-badge-movie,
+.jellyseerr-media-badge-series,
+.jellyseerr-media-badge-collection {
+  background: rgba(12, 12, 15, 0.76) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(14px) !important;
+  backdrop-filter: saturate(180%) blur(14px) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.22) !important;
+  color: rgba(245, 245, 247, 0.95) !important;
+  font-size: 0.64rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  padding: 3px 8px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+}
+
+.jellyseerr-status-badge {
+  -webkit-backdrop-filter: saturate(180%) blur(14px) !important;
+  backdrop-filter: saturate(180%) blur(14px) !important;
+}
+
+.jellyseerr-collection-badge {
+  background: rgba(18, 18, 22, 0.84) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(16px) !important;
+  backdrop-filter: saturate(180%) blur(16px) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.22) !important;
+  color: #f5f5f7 !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5) !important;
+  text-shadow: none !important;
+}
+
+.jellyseerr-overview {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: linear-gradient(180deg, rgba(9, 9, 11, 0) 0%, rgba(9, 9, 11, 0.16) 36%, rgba(9, 9, 11, 0.88) 72%, rgba(9, 9, 11, 0.97) 100%) !important;
+  padding: 12px 12px 14px !important;
+}
+
+.jellyseerr-overview .content {
+  -webkit-line-clamp: 2 !important;
+  font-size: 0.78rem !important;
+  line-height: 1.38 !important;
+  color: rgba(240, 240, 247, 0.90) !important;
+  text-align: left !important;
+}
+
+.jellyseerr-request-button,
+.je-more-info-button-group .jellyseerr-request-button {
+  border-radius: 999px !important;
+  padding: 0.52em 1.15em !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.jellyseerr-request-button.jellyseerr-button-request,
+.je-more-info-button-group .jellyseerr-request-button.jellyseerr-button-request {
+  background: #f5f5f7 !important;
+  color: #09090b !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .jellyseerr-request-button.jellyseerr-button-request:hover:not(:disabled),
+  .je-more-info-button-group .jellyseerr-request-button.jellyseerr-button-request:hover:not(:disabled) {
+    background: #ffffff !important;
+    color: #09090b !important;
+    scale: 1.02 !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65) !important;
+  }
+}
+
+.jellyseerr-request-button.jellyseerr-button-pending,
+.jellyseerr-request-button.jellyseerr-button-processing,
+.je-more-info-button-group .jellyseerr-request-button.jellyseerr-button-pending,
+.je-more-info-button-group .jellyseerr-request-button.jellyseerr-button-processing {
+  background: rgba(255, 159, 10, 0.18) !important;
+  color: #ffd60a !important;
+  border: 0.5px solid rgba(255, 159, 10, 0.46) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.jellyseerr-request-button.jellyseerr-button-available,
+.jellyseerr-request-button.jellyseerr-button-partially-available,
+.jellyseerr-request-button.jellyseerr-button-available-updating,
+.je-more-info-button-group .jellyseerr-request-button.jellyseerr-button-available,
+.je-more-info-button-group .jellyseerr-request-button.jellyseerr-button-partially-available {
+  background: rgba(48, 209, 88, 0.18) !important;
+  color: #32d74b !important;
+  border: 0.5px solid rgba(48, 209, 88, 0.46) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+[style*="jellyseerr-poster-not-found"] {
+  background-color: #141418 !important;
+  filter: saturate(0) brightness(0.68) !important;
+}
+
+/* Cinema "More Info" Sheet (.je-more-info-modal) */
+.je-more-info-modal {
+  background: rgba(0, 0, 0, 0.78) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+.je-more-info-modal .modal-overlay {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 2vh 0 !important;
+}
+
+.je-more-info-modal .modal-container {
+  background: #0d0d10 !important;
+  max-width: min(1080px, 90vw) !important;
+  max-height: 90vh !important;
+  height: auto !important;
+  border-radius: 22px !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.88) !important;
+}
+
+@media (max-width: 767px) {
+  .je-more-info-modal .modal-overlay {
+    padding: 0 !important;
+  }
+  .je-more-info-modal .modal-container,
+  .layout-mobile .je-more-info-modal .modal-container {
+    max-width: 100vw !important;
+    max-height: 100dvh !important;
+    height: 100dvh !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+  }
+}
+
+.je-more-info-modal .modal-refresh,
+.je-more-info-modal .modal-close {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.22) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  color: #f5f5f7 !important;
+}
+
+.je-more-info-modal .je-modal-backdrop-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(13, 13, 16, 0.35) 0%,
+    rgba(13, 13, 16, 0) 28%,
+    rgba(13, 13, 16, 0.62) 64%,
+    rgba(13, 13, 16, 0.94) 86%,
+    #0d0d10 100%
+  ) !important;
+}
+
+.je-more-info-modal .header-poster img {
+  border-radius: 12px !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+.je-more-info-modal .trailer-item {
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.je-more-info-modal .stat-item {
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.10) !important;
+}
+
+.je-more-info-button-group {
+  border-radius: 999px !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+/* Season & Collection Request Modals (.jellyseerr-season-modal) */
+.jellyseerr-season-modal {
+  background: rgba(0, 0, 0, 0.78) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+.jellyseerr-season-content {
+  background: rgba(20, 20, 24, 0.92) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
+  backdrop-filter: saturate(180%) blur(28px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.88) !important;
+}
+
+.jellyseerr-season-header::before {
+  background: linear-gradient(180deg, rgba(20, 20, 24, 0.35) 0%, rgba(20, 20, 24, 0.72) 55%, #141418 100%) !important;
+}
+
+.jellyseerr-season-title {
+  color: rgba(235, 235, 245, 0.68) !important;
+  text-shadow: none !important;
+}
+
+.jellyseerr-season-item,
+.jellyseerr-season-header-row,
+.jellyseerr-collection-movie-row {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+}
+
+.jellyseerr-season-checkbox:checked,
+.jellyseerr-collection-checkbox:checked {
+  background: #30d158 !important;
+}
+
+.jellyseerr-modal-footer {
+  background: rgba(13, 13, 16, 0.55) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.jellyseerr-modal-button-primary {
+  background: #f5f5f7 !important;
+  color: #09090b !important;
+  border-radius: 999px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .jellyseerr-modal-button-primary:hover:not(:disabled) {
+    background: #ffffff !important;
+    color: #09090b !important;
+    scale: 1.02 !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55) !important;
+  }
+}
+
+.jellyseerr-modal-button-secondary {
+  background: rgba(255, 255, 255, 0.10) !important;
+  color: #f5f5f7 !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 999px !important;
+}
+
+/* Requests & Downloads view (.jellyfinenhanced.requests & .je-downloads-page): WCAG AA status pills */
+#je-downloads-container-tab,
+.je-downloads-page {
+  padding: 1.15rem max(3.3vw, env(safe-area-inset-left)) 2.5rem !important;
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+}
+
+.jellyfinenhanced.requests {
+  padding: 0 !important;
+}
+
+:is(.jellyfinenhanced.requests, .je-downloads-page) .je-downloads-section h2 {
+  font-size: 1.35rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: #f5f5f7 !important;
+}
+
+:is(.jellyfinenhanced.requests, .je-downloads-page) .je-download-card,
+:is(.jellyfinenhanced.requests, .je-downloads-page) .je-request-card,
+:is(.jellyfinenhanced.requests, .je-downloads-page) .je-issue-card {
+  background: rgba(22, 22, 27, 0.82) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 16px !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  backdrop-filter: blur(18px) !important;
+}
+
+:is(.jellyfinenhanced.requests, .je-downloads-page) :is(.je-download-badge, .je-request-status) {
+  font-size: 0.70rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+:is(.jellyfinenhanced.requests, .je-downloads-page) :is(.je-download-badge, .je-request-status):is([style*="#ff9800" i], [style*="255, 152, 0"], [style*="255,152,0"]) {
+  background: rgba(255, 159, 10, 0.18) !important;
+  color: #ffd60a !important;
+  border: 0.5px solid rgba(255, 159, 10, 0.46) !important;
+}
+
+:is(.jellyfinenhanced.requests, .je-downloads-page) :is(.je-download-badge, .je-request-status):is([style*="#4caf50" i], [style*="76, 175, 80"], [style*="76,175,80"]) {
+  background: rgba(48, 209, 88, 0.18) !important;
+  color: #32d74b !important;
+  border: 0.5px solid rgba(48, 209, 88, 0.46) !important;
+}
+
+:is(.jellyfinenhanced.requests, .je-downloads-page) :is(.je-download-badge, .je-request-status):is([style*="#f44336" i], [style*="244, 67, 54"], [style*="244,67,54"]) {
+  background: rgba(255, 69, 58, 0.18) !important;
+  color: #ff6961 !important;
+  border: 0.5px solid rgba(255, 69, 58, 0.46) !important;
+}
+
+:is(.jellyfinenhanced.requests, .je-downloads-page) :is(.je-download-badge, .je-request-status)[style*="128"] {
+  background: rgba(255, 255, 255, 0.10) !important;
+  color: rgba(245, 245, 247, 0.92) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.22) !important;
+}
+
+:is(.jellyfinenhanced.requests, .je-downloads-page) .je-download-progress-bar {
+  border-radius: 999px !important;
+}
+
+:is(.jellyfinenhanced.requests, .je-downloads-page) .je-downloads-tab.emby-button,
+:is(.jellyfinenhanced.requests, .je-downloads-page) .je-requests-tab.emby-button,
+:is(.jellyfinenhanced.requests, .je-downloads-page) .je-issues-tab.emby-button,
+:is(.jellyfinenhanced.requests, .je-downloads-page) .je-downloads-search-toggle {
+  border-radius: 999px !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: rgba(245, 245, 247, 0.88) !important;
+  opacity: 1 !important;
+}
+
+:is(.jellyfinenhanced.requests, .je-downloads-page) .je-downloads-tab.emby-button,
+:is(.jellyfinenhanced.requests, .je-downloads-page) .je-requests-tab.emby-button,
+:is(.jellyfinenhanced.requests, .je-downloads-page) .je-issues-tab.emby-button {
+  padding: 0.42em 0.95em !important;
+}
+
+#indexPage :is(.jellyfinenhanced.requests, .je-downloads-page) .je-downloads-tab.emby-button.active,
+#indexPage :is(.jellyfinenhanced.requests, .je-downloads-page) .je-requests-tab.emby-button.active,
+#indexPage :is(.jellyfinenhanced.requests, .je-downloads-page) .je-issues-tab.emby-button.active,
+#indexPage :is(.jellyfinenhanced.requests, .je-downloads-page) .je-downloads-search-toggle.active,
+:is(.jellyfinenhanced.requests, .je-downloads-page) .je-downloads-tab.emby-button.active,
+:is(.jellyfinenhanced.requests, .je-downloads-page) .je-requests-tab.emby-button.active {
+  background: #f5f5f7 !important;
+  color: #09090b !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  font-weight: 600 !important;
+}
+
+:is(.jellyfinenhanced.requests, .je-downloads-page) .je-downloads-tab-count {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: rgba(245, 245, 247, 0.92) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+#indexPage :is(.jellyfinenhanced.requests, .je-downloads-page) .je-downloads-tab.emby-button.active .je-downloads-tab-count,
+:is(.jellyfinenhanced.requests, .je-downloads-page) .je-downloads-tab.emby-button.active .je-downloads-tab-count {
+  background: rgba(9, 9, 11, 0.14) !important;
+  color: #09090b !important;
+}
+
+:is(.jellyfinenhanced.requests, .je-downloads-page) .je-request-watch-btn {
+  background: #f5f5f7 !important;
+  color: #09090b !important;
+}
+
+/* Hide Moonbase's optional header shortcut in stock Jellyfin Web (Moonbase is used for Moonfin TV) */
+.headerMoonfinButton {
+  display: none !important;
+}

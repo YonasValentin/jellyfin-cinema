@@ -1,0 +1,8 @@
+/* Danish locale overrides for Jellyfin Cinema */
+:root {
+  --cinema-label-tags: "Tags";
+  --cinema-label-links: "Links";
+  --cinema-label-discover: "Opdag";
+  --cinema-label-requests: "Anmodninger";
+  --cinema-label-empty-favorites: "Du har ingen favoritter endnu\A Tryk på hjertet på en film eller serie, så dukker den op her";
+}
